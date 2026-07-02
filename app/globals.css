@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url("https://fonts.googleapis.com/css2?family=Noto+Serif+Ethiopic:wght@400;600;700&family=Noto+Sans+Ethiopic:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap");
+
+:root {
+  --font-display: "Noto Serif Ethiopic", "Georgia", serif;
+  --font-body: "Noto Sans Ethiopic", "Inter", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%; /* prevent iOS font scaling */
+  text-size-adjust: 100%;
+}
+
+body {
+  @apply bg-ink-50 text-ink-900 dark:bg-ink-900 dark:text-ink-50 font-body transition-colors duration-500;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden; /* prevent horizontal scroll on mobile */
+}
+
+/* Better touch targets on mobile (min 44x44px) */
+a, button {
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Restore inline elements */
+a.inline, p a, nav a, footer a {
+  min-height: unset;
+  min-width: unset;
+  display: inline;
+}
+
+/* Responsive images */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+::selection {
+  @apply bg-brass-400 text-ink-900;
+}
+
+:focus-visible {
+  outline: 2px solid #c6a15b;
+  outline-offset: 3px;
+}
+
+.hairline {
+  @apply border-ink-900/10 dark:border-brass-50/15;
+}
+
+@keyframes scroll-left {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-scroll-left {
+  animation: scroll-left 30s linear infinite;
+}
+
+.animate-scroll-left-fast {
+  animation: scroll-left 8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Mobile-specific improvements */
+@media (max-width: 640px) {
+  h1 { font-size: clamp(1.75rem, 8vw, 3.5rem); }
+  h2 { font-size: clamp(1.5rem, 6vw, 2.5rem); }
+  section { padding-left: 1rem; padding-right: 1rem; }
+}
+
